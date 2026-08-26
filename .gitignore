@@ -1,0 +1,7 @@
+.DS_Store
+services/node_modules/
+services/dist/
+services/coverage/
+services/.env
+services/storage/uploads/*
+!services/storage/uploads/.gitkeep

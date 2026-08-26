@@ -1,0 +1,393 @@
+SOFTWARE REQUIREMENTS SPECIFICATION
+SRS TEMPLATE
+CHAPTER 1 — INTRODUCTION CHAPTER 2 — SYSTEM SPECIFICATIONS
+Project Name
+FIXIFY
+Prepared By
+Yasmeen Elged / Nour Matar / Nour Eltaban / Mayar Abu Aleish / Dareen Altelbani / Rania Matar / Fares Ghaben / Ahmed Abo Sabha
+Supervisor
+Eng : Hamza Abu Jarad
+Organization / University
+Taqat Academy
+Date
+2/8/2026
+Version
+Version 1.0
+
+
+TABLE OF CONTENTS
+CHAPTER 1 — INTRODUCTION
+1.1 Introduction
+1.2 Problem Statement
+1.3 Project Objectives
+1.3.1 Main Objective
+1.3.2 SMART Objectives Concept
+1.3.3 Specific Objectives
+1.4 Project Limitations
+1.5 Project Scope
+1.5.1 In Scope
+1.5.2 Out of Scope
+1.6 Project Stages
+1.7 Tools and Equipment
+1.7.1 Hardware
+1.7.2 Software Tools
+1.8 Frontend Framework Overview
+1.8.1 Reasons for Selection
+1.8.2 Frontend Responsibilities
+1.8.3 Frontend Architecture
+1.9 Backend Framework Overview
+1.9.1 Reasons for Selection
+1.9.2 Backend Responsibilities
+1.9.3 Backend Architecture
+CHAPTER 2 — SYSTEM SPECIFICATIONS
+2.1 Stakeholder List
+2.1.1 Primary Stakeholders
+2.1.2 Secondary Stakeholders
+2.1.3 Tertiary Stakeholders
+2.2 Functional Requirements
+ 2.2.1 User Registration (FR-01)
+ 2.2.2 User Authentication (FR-02)
+ 2.2.3 Account Lockout (FR-03)
+ 2.2.4 Password Reset (FR-04)
+ 2.2.5 Role-Based Access Control (FR-05)
+ 2.2.6 Create Maintenance Ticket (FR-06)
+ 2.2.7 Duplicate Ticket Prevention (FR-07)
+ 2.2.8 View New Tickets (FR-08)
+ 2.2.9 Assign Technician (FR-09)
+ 2.2.10 Technician Task View (FR-10)
+ 2.2.11 Mandatory Photo Completion (FR-11)
+ 2.2.12 WhatsApp Ticket Creation (FR-12)
+ 2.2.13 WhatsApp Status Inquiry (FR-13)
+ 2.2.14 Real-Time Push Notifications (FR-14)
+ 2.2.15 User Logout (FR-15) 
+2.2.16 View Ticket Details (FR-16)
+ 2.2.17 View Resident Ticket History (FR-17)
+ 2.2.18 Profile Management (FR-18)
+2.3 Non-Functional Requirements
+2.3.1 Performance (NFR-01)
+ 2.3.2 Security (NFR-02)
+ 2.3.3 Usability (NFR-03)
+ 2.3.4 Reliability (NFR-04)
+ 2.3.5 Availability (NFR-05)
+ 2.3.6 Scalability (NFR-06)
+ 2.3.7 Maintainability (NFR-07)
+ 2.3.8 Compatibility (NFR-08)
+ 2.3.9 Data Integrity (NFR-09)
+ 2.3.10 Privacy (NFR-10)
+ 2.3.11 Backup and Recovery (NFR-11)
+ 2.3.12 Accessibility (NFR-12)
+ 2.3.13 Non-Functional Requirements Summary
+ CHAPTER 1
+INTRODUCTION
+1.1 Introduction
+The FIXIFY system is a comprehensive digital platform (Mobile & Web Application) designed to help residential compound management companies in the Gulf market automate their daily maintenance operations. The system connects the three primary parties (Residents, Maintenance Managers, and Technicians) through a centralized dedicated server, ensuring seamless data exchange. FIXIFY provides an efficient and user-friendly solution for the problem of lost paper and phone requests through features such as opening maintenance tickets, assigning technicians, documenting completion with photos, and an interactive WhatsApp bot, ultimately raising service quality and resident satisfaction.
+1.2 Problem Statement
+Currently, residential compound management companies face significant difficulties in handling daily maintenance requests. The current process depends heavily on traditional methods (paper records, phone calls, and regular messaging applications), which can result in up to 30% of maintenance requests being lost, difficulty in tracking the status of each request, and a lack of clear performance indicators for technicians. Furthermore, the current system lacks periodic reports that show the most common faults or the response speed for each building. Therefore, a centralized system is required to organize these processes and ensure documentation and transparency.
+1.3 Project Objectives
+Project objectives define the results the project intends to achieve. They are aligned with the problem statement, measurable, realistic, and time-bound.
+1.3.1 Main Objective
+The main objective of the project is to develop an integrated digital platform (FIXIFY) that helps compound management companies fully automate the maintenance request lifecycle—from reporting to completion and evaluation—by providing dedicated user interfaces (Resident, Manager, Technician) and an alternative channel via WhatsApp.
+
+1.3.2 Specific Objectives
+1.  Provide an easy-to-use interface for residents, achieving a satisfaction rate of at least 85% during usability testing (To be completed by Month 1 / Milestone 1).
+2.  Automate the technician assignment process to reduce manual scheduling steps by 50% (By the end of Month 2 / Pilot phase).
+3.  Reduce the average time required to change a ticket status from "New" to "In Progress" from hours to less than 5 minutes(Implemented during Month 1 and continuously measured).
+4.  Improve the accuracy of fault documentation by enforcing photo uploads, achieving at least 95% success rate (Implemented during Month 1 and continuously measured).
+5.  Store and manage user and ticket data securely according to Gulf market data protection standards(Completed by the end of Month 2).
+6.  Allow at least 80% of the targeted residents to access the service through the mobile application or the WhatsApp bot(Achieved by Month 3 / Full Launch).
+7.  Generate a performance report (Excel export) within a maximum of 3 seconds upon request(Developed and tested by Month 2).
+8.  Improve communication between residents and management by ensuring that 95% of ticket status changes generate a real-time notification within 5 seconds (before the end of the project)
+
+
+1.4 Project Limitations
+The project may face the following limitations:
+
+	•	Limited development time: The MVP version requires focusing only on essential features within the specified timeframe.
+
+	•	Dependency on external services: The operation of the WhatsApp bot depends on the availability and stability of the WhatsApp Business API platform.
+
+	•	Data availability: The system's accuracy depends on the completeness of the resident and housing unit database, which must be provided beforehand by the client company.
+
+	•	Internet connectivity: All system functions rely on a stable internet connection, which may affect areas with poor coverage.
+
+	•	Device support: Initially, the focus will be on specific versions of Android and iOS operating systems.
+1.5 Project Scope
+Define the boundaries of the project for the first release (MVP).
+1.5.1 In Scope
+	•	User authentication (Login) for Residents, Technicians, and Admins.
+	•	User-profile management.
+	•	Creating a new maintenance ticket (fault type, description, optional photo upload).
+	•	Viewing ticket lists (New / In Progress / Completed) based on user permissions.
+	•	Assigning a specific technician to a ticket by the Maintenance Admin.
+	•	Changing the ticket status to "Completed" by the technician, including a mandatory "After" repair photo.
+	•	WhatsApp bot for opening tickets and checking status.
+	•	Dedicated Web Dashboard for the Maintenance Admin.
+	•	Real-time push notifications (on assignment and completion).
+	•	Centralized data and image storage on the server.
+1.5.2 Out of Scope
+	•	Advanced Hijri Calendar: Will be added later; the system will rely on the Gregorian calendar initially.
+	•	QR Code for Equipment: Asset registration (AC units, pumps) and linking them to maintenance history.
+	•	Automated Monthly PDF Report: Will be substituted with a simple "Export to Excel" button initially.
+	•	Advanced Star Rating System: Initially limited to a notification that the task is "Completed".
+	•	Multi-Property Dashboard: Managing multiple compounds from a single screen.
+	•	Online Payment and Advanced Invoicing.
+1.6 Project Stages
+The project will be developed through the following stages:
+Stage 1: Idea Selection
+Identify the project idea, target users, and the central problem the system will address.
+Stage 2: Requirement Gathering
+Collect information from stakeholders through interviews, questionnaires, meetings, and document analysis.
+Stage 3: Requirement Analysis
+Analyze, classify, prioritize, and validate functional and non-functional requirements.
+Stage 4: System Design
+Prepare the system architecture, data-flow models, entity-relationship model, database design, API design, wireframes, and user-interface prototypes.
+Stage 5: System Development
+Implement the frontend, backend, database, and required integrations(WhatsApp API).
+Stage 6: System Testing
+Perform unit, integration, system, usability, security, performance, and acceptance testing.
+Stage 7: System Deployment
+Publish the system on the selected hosting environment (Cloud Server) and application distribution platforms (App Stores).
+Stage 8: Maintenance and Improvement
+Correct defects, monitor operation, improve performance, and implement approved enhancements.
+1.7 Tools and Equipment
+1.7.1 Hardware
+Equipment
+Purpose
+Computer / Laptop
+System analysis, design, development, and documentation.
+Mobile Device(Android/iOS)
+Testing the mobile application on a physical device.
+Server / Cloud Environment(e.g., AWS, Firebase)
+Hosting the backend, database, and deployed services.
+Internet Connection
+Development, testing, collaboration, and deployment.
+
+1.7.2 Software Tools
+Tool
+Purpose
+Visual Studio Code / Android Studio
+Source-code development.
+Figma
+Interface design and prototyping.
+GitHub / GitLab
+Version control and team collaboration.
+Postman
+API testing and documentation.
+Jira / Trello
+Project planning and task tracking.
+Draw.io / Lucidchart
+System and database diagrams.
+MySQL / PostgreSQL 
+Database management.
+Firebase / Cloud
+Messaging / Sending push notifications.
+WhatsApp Business
+API / Integration with the WhatsApp bot.
+
+1.8 Frontend Framework Overview
+Framework Name: Flutter
+Framework Version: 3.x
+Flutter is chosen as the frontend framework due to its ability to build mobile (Android & iOS) and web applications (PWA) from a single codebase.
+1.8.1 Reasons for Selection
+	•	Modern and responsive interfaces supporting both Material Design and Cupertino styles.
+	•	Reusable widgets to speed up development and reduce effort.
+	•	High performance thanks to the Skia graphics engine and compilation to native ARM code (for mobile).
+	•	Strong community and comprehensive documentation.
+	•	Easy RESTful API integration via packages like http or Dio.
+	•	Multi-platform support (Mobile, Web, Desktop), expanding the system's reach.
+1.8.2 Frontend Responsibilities
+	•	Display all system screens (Resident app, Technician app, Admin Dashboard).
+	•	Receive and validate user input before sending it to the server.
+	•	Send requests to backend services via REST APIs.
+	•	Display returned data and system errors clearly.
+	•	Manage application state using a robust solution (e.g., Provider or Riverpod).
+	•	Manage navigation between screens and enforce permission-based routing.
+1.8.3 Frontend Architecture
+The frontend will use a Modular Three-Layer Architecture (Presentation – Business Logic – Data). Its main components include:
+
+	•	Presentation Layer: Reusable UI Widgets and Screens.
+
+	•	State Management Layer: Cubits/Providers to handle application logic and state changes.
+
+	•	Data/Service Layer: API Service classes to handle HTTP requests and local storage.
+1.9 Backend Framework Overview
+Framework Name: Laravel (Core API) & Node.js/TypeScript
+Framework Version: Laravel 11.x & Node.js v20.x
+The system adopts a hybrid backend architecture. Laravel (PHP) is selected as the primary framework for core RESTful APIs, database management via Eloquent ORM, and authentication. Node.js with TypeScript is integrated alongside Laravel to handle real-time services, external integrations (such as the WhatsApp Bot), and asynchronous tasks effectively.
+
+1.9.1 Reasons for Selection
+	•	Rapid & Secure Core API: Laravel provides built-in validation, routing, and native protection against SQL injection and CSRF.
+	•	Powerful Eloquent ORM: Seamless relational database management for complex ticket schemas.
+	•	Native Sanctum Authentication: Fast, token-based API authentication for secure access.
+	•	Type Safety & Real-time Efficiency: Node.js with TypeScript ensures static typing, preventing runtime errors while handling webhooks and asynchronous tasks efficiently.
+	•	Scalable Hybrid Architecture: Decoupling real-time components (WhatsApp Bot, Notifications) from core business logic ensures high performance.
+	•	Team Alignment: Fully matches the technical expertise of both backend developers.
+
+1.9.2 Backend Responsibilities
+	•	Manage user accounts, authentication (Laravel Sanctum), and role-based access control (Admin, Tech, Resident).
+	•	Implement core business logic (BR), ticket creation, assignment rules, and status transitions.
+	•	Validate incoming request payloads from mobile, web, and external microservices.
+	•	Execute database CRUD operations for tickets, users, and fault categories via Eloquent ORM.
+	•	Process WhatsApp Bot webhooks, media file uploads, and real-time push notifications using TypeScript services.
+	•	Provide standardized REST APIs for all frontend clients (Flutter).
+	•	Maintain audit logs to track ticket lifecycle transitions.
+
+1.9.3 Backend Architecture
+The backend will follow the standard MVC Architecture (Routes - Controllers - Models).
+
+	•	Core API Layer (Laravel - MVC): 
+         ● Routes Layer (routes/api.php): Receives HTTP requests and routes them to appropriate controllers. 
+● Controllers Layer: Handles business logic, request validation, and returns standardized JSON responses.
+● Models & Eloquent Layer: Interacts directly with database entities (Users, Tickets, FaultTypes) and their relations.
+	•	Microservice Layer (Node.js / TypeScript): ● Handles real-time events, WhatsApp Bot webhooks, media uploads, and notification triggers via typed services.
+
+	•	Middleware Layer: Manages authentication (Sanctum/JWT), role-based access control (RBAC), request logging, and error handling across services.
+
+
+
+CHAPTER 2
+SYSTEM SPECIFICATIONS
+2.1 Stakeholder List
+Stakeholders are individuals, groups, or organizations that influence the system, use it, manage it, fund it, regulate it, or are affected by its outcomes.
+2.1.1 Primary Stakeholders
+The primary stakeholders who directly interact with the system are:
+	•	Resident: The end-user who opens maintenance tickets, tracks request status, and evaluates service quality. Their expectations include an easy-to-use interface, fast response, and clear documentation.
+	•	Maintenance Admin: The user responsible for viewing all tickets, assigning technicians, updating statuses manually, and exporting reports. They require full control, comprehensive visibility, and simple analytical tools.
+	•	Technician: The field worker who receives assigned tasks, documents completion with photos, and updates the ticket status. They need a simple mobile app, quick access to tasks, and the ability to prove their work.
+2.1.2 Secondary Stakeholders
+	•	The secondary stakeholders who support, own, or supervise the project are:
+	•	Client Company (Compound Management): The legal entity that owns the data, oversees service quality, and provides the initial resident and unit database. They expect business goals to be achieved, increased resident satisfaction, and periodic reports.
+	•	Development Team: The group responsible for analyzing, designing, implementing, testing, and maintaining the system. They require clear and stable requirements along with technical support.
+	•	Academic Supervisor: The individual who reviews documentation, quality, and project milestones. Their expectation is a complete, high-quality project that meets academic standards.
+2.1.3 Tertiary Stakeholders
+The tertiary stakeholders who indirectly influence or are affected by the project are:
+	•	Regulatory Authorities (Gulf Market): External bodies that define or enforce applicable data protection and communication regulations. They require legal compliance and privacy protection.
+
+
+2.2 Functional Requirements
+Functional requirements define the services, behaviors, calculations, validations, and data operations that the system must perform. They answer the question: What must the system do?
+2.2.1 User Registration (FR-01)
+The system shall allow new users (Residents, Technicians, Admins) to register an account by providing a valid email or phone number, full name, and secure password. 
+
+2.2.2 User Authentication (FR-02)
+The system shall authenticate registered users during login by validating their credentials and issuing a secure session token.
+
+
+2.2.3 Account Lockout (FR-03)
+The system shall automatically lock a user account for 15 minutes after 5 consecutive failed login attempts to prevent brute-force security attacks. 
+2.2.4 Password Reset (FR-04)
+The system shall provide a password-reset functionality allowing users to reset their forgotten passwords via a verification code sent to their registered email or phone number. 
+2.2.5 Role-Based Access Control (FR-05)
+The system shall enforce Role-Based Access Control (RBAC) to restrict feature access and data visibility based on the logged-in user's role (Resident, Technician, or Maintenance Admin). 
+2.2.6 Create Maintenance Ticket (FR-06)
+The system shall allow authenticated residents to create a new maintenance ticket by selecting a fault category, typing a description, and optionally uploading a photo. 
+2.2.7 Duplicate Ticket Prevention (FR-07)
+The system shall prevent residents from submitting a new maintenance ticket for a fault category if an active ticket (status "New" or "In Progress") already exists for that resident. 
+2.2.8 View New Tickets (FR-08)
+The system shall display a real-time list of all maintenance tickets with the status "New" on the Maintenance Admin web dashboard. 
+2.2.9 Assign Technician (FR-09)
+The system shall allow the Maintenance Admin to assign an available technician to a ticket, automatically updating the ticket status to "In Progress". 
+2.2.10 Technician Task View (FR-10)
+The system shall display only the maintenance tasks assigned to the currently logged-in technician on their mobile application. 
+2.2.11 Mandatory Photo Completion (FR-11)
+The system shall require assigned technicians to upload a mandatory "After Repair" photo before changing a ticket status to "Completed". 
+2.2.12 WhatsApp Ticket Creation (FR-12)
+The system shall allow registered residents to create a new maintenance ticket by sending structured messages to the official WhatsApp Business account. 
+2.2.13 WhatsApp Status Inquiry (FR-13)
+The system shall allow registered residents to check the status of their maintenance tickets via automated WhatsApp bot commands. 
+2.2.14 Real-Time Push Notifications (FR-14)
+The system shall send instant push notifications to relevant users within 10 seconds of key events, such as ticket assignment or status completion. 
+2.2.15 User Logout (FR-15)
+The system shall allow authenticated users to securely log out of the application, terminating their active session and invalidating access tokens. 
+2.2.16 View Ticket Details (FR-16)
+The system shall display complete details of any ticket—including timestamps, descriptions, attached images, and assigned staff—based on user access permissions. 
+2.2.17 View Resident Ticket History (FR-17)
+The system shall allow residents to view a historical log of all their previously submitted maintenance tickets, including both active and completed requests. 
+2.2.18 Profile Management (FR-18)
+The system shall allow users to view and update their profile details, including phone number, email address, password, and profile picture. 
+
+
+2.3 Non-Functional Requirements
+Non-functional requirements define the quality attributes, operational constraints, standards, and measurable conditions under which the system must perform its functions.
+2.3.1 Performance (NFR-01)
+The system shall respond to normal user requests (such as creating a ticket or viewing a list) within 3 seconds under a load of 100 concurrent active users. The system shall load the primary dashboard screens within 5 seconds over a standard 4G network connection. 
+Additionally, the ticket assignment operation must complete within 2 seconds
+
+2.3.2 Security (NFR-02)
+The system shall authenticate users before allowing access to any protected function. It shall enforce role-based access control (RBAC) so that Residents, Technicians, and Admins can access only their authorized data. All sensitive data, including passwords and personal information, must be protected during transmission using HTTPS/TLS encryption. Passwords shall be hashed using a strong algorithm (such as bcrypt) before storage. Furthermore, the system shall lock an account for 15 minutes after 5 consecutive failed login attempts.
+2.3.3 Usability (NFR-03)
+At least 90% of test users shall complete the primary task (creating a maintenance ticket) without any external assistance. A new resident shall be able to complete the ticket creation process within 2 minutes during usability testing. The system shall display clear, Arabic validation messages and instructions near the related input fields, and the user interface must fully support Right-to-Left (RTL) layout for Arabic text.
+2.3.4 Reliability (NFR-04)
+The system shall complete all critical transactions (ticket creation, assignment, and completion) atomically, ensuring no partial or duplicate data records are created. The system shall recover from temporary network failures without losing confirmed user data, using retry mechanisms where appropriate. The failure rate for the ticket creation operation shall not exceed 1% during the defined test period
+2.3.5 Availability (NFR-05)
+The system shall maintain at least 99.5% availability during the defined service period, excluding scheduled maintenance. All planned maintenance shall be announced at least 24 hours before any service interruption. The system shall display a clear, user-friendly service-status message when a required external service (such as the WhatsApp API) is unavailable
+2.3.6 Scalability (NFR-06)
+The system shall support growth from 100 to 1,000 active users without requiring a redesign of the core architecture. The database shall support at least 50,000 ticket records while meeting the defined performance targets. Additionally, the system shall maintain the defined response-time target when processing up to 200 concurrent requests.
+2.3.7 Maintainability (NFR-07)
+The source code shall follow the approved coding standards (such as PSR-12 using Laravel Pint for the Laravel Core API, ESLint/Prettier for the TypeScript services, and Dart linting rules for Flutter) and maintain a modular project structure. Critical business components, including ticket logic and assignment rules, shall achieve at least 70% automated test coverage. A change to one independent module, such as the notification service, shall not require unnecessary changes to unrelated modules like user management.
+2.3.8 Compatibility (NFR-08)
+The mobile application shall support Android 6.0+ and iOS 13+. The Admin Web Dashboard shall be fully functional on the latest two major versions of Google Chrome, Mozilla Firefox, and Microsoft Edge. The user interface shall remain usable and properly displayed across screen sizes ranging from 5.5 inches (mobile) to 27 inches (desktop).
+2.3.9 Data Integrity (NFR-09)
+The system shall validate required data types, formats, ranges, and uniqueness rules (such as unique ticket Ids) before storage. The system shall prevent unauthorized modification or deletion of protected records, including historical tickets. It shall also maintain referential integrity between related entities, such as tickets and assigned technicians
+2.3.10 Privacy (NFR-10)
+The system shall collect only the minimum personal data required for system operation, including name, phone number, and unit number. Access to personal resident data shall be strictly restricted based on the user's authorized role; for example, technicians can only see the resident's unit and phone for their assigned tasks, not all residents. The system shall retain and delete personal data according to the approved retention policy, such as retaining data for 5 years.
+2.3.11 Backup and Recovery (NFR-11)
+The system shall create an automated backup of the entire critical database every 24 hours. The Recovery Point Objective (RPO) shall not exceed 24 hours, and the Recovery Time Objective (RTO) shall not exceed 2 hours from the time of failure detection. Database restoration procedures shall be tested at least once every month.
+2.3.12 Accessibility (NFR-12)
+The interface shall provide meaningful alternative text for informative images and clear text labels for all interactive controls. Core functions, such as opening a ticket, shall be operable using a keyboard where the platform supports keyboard input (specifically for the Web Dashboard). Text, controls, and status messages shall meet the approved contrast guidelines for readability. The system shall conform to WCAG 2.1 Level AA guidelines where applicable to the selected platforms.
+2.3.13 Non-Functional Requirements Summary
+ID
+Category
+Requirement Focus
+Target / Measurement
+NFR-01
+Performance
+Response time, throughput, and load.
+< 3 sec for 100 concurrent users; < 5 sec load time.
+NFR-02
+Security
+Access control and data protection.
+HTTPS, bcrypt hashing, JWT, 5-failed-attempt lockout
+NFR-03
+Usability
+Ease of learning and operation.
+90% completion rate; 2-minute task time; RTL support
+NFR-04
+Reliability
+Correct and consistent operation.
+Atomic transactions; < 1% failure rate for critical ops
+NFR-05
+Availability
+Service uptime.
+99.5% uptime; 24-hour maintenance notice
+NFR-06
+Scalability
+Ability to support growth.
+1,000 active users; 50,000 ticket records
+NFR-07
+Maintainability
+Ease of correction and enhancement.
+Laravel Pint/ ESLint / Flutter standards; 70% test coverage
+NFR-08
+Compatibility
+Supported devices and environments.
+Android 6+, iOS 13+, latest Chrome/Firefox/Edge
+NFR-09
+Data Integrity
+Accuracy and consistency of stored data.
+Validation rules; referential integrity; protected deletions
+NFR-10
+Privacy
+Lawful and restricted personal-data use.
+Minimum data collection; role-based access to personal info
+NFR-11
+Backup and Recovery
+Protection against data loss.
+Daily backup; RPO < 24h; RTO < 2h
+NFR-12
+Accessibility
+Inclusive interface operation.
+WCAG 2.1 Level AA; keyboard operable; contrast compliance
+
+
+End of Chapters 1 and 2

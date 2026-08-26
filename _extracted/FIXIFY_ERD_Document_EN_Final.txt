@@ -1,0 +1,391 @@
+FIXIFY - Entity Relationship Diagram (ERD)
+Official Database Design Document - Extended MVP Scope (Laravel Backend)
+1. Database Architecture Overview
+The FIXIFY database schema has been expanded to support a normalized, scalable architecture for maintenance request tracking. The design uses sub-tables (residents, technicians, admins) linked to the core users table, ensuring strict data integrity and flexibility for mobile app users, administrative management, payment handling, and service ratings.
+2. Data Dictionary & Table Schemas
+A. USERS Table
+Central authentication table for all system actors.
+Column Name
+Data Type
+Keys
+Description / Values
+id
+bigint
+PK
+Unique user identifier
+name
+string
+-
+Full name of the user
+email
+string
+UK
+Unique email address
+phone
+string
+-
+Contact phone number
+password
+string
+-
+Encrypted password
+role
+enum
+-
+Role type: 'admin', 'technician', 'resident'
+profile_picture
+string
+-
+Path/URL to profile picture
+failed_attempts
+integer
+-
+Security failed login counter
+locked_until
+timestamp
+-
+Temporary lock timestamp
+email_verified_at
+timestamp
+-
+Email verification timestamp
+created_at / updated_at
+timestamp
+-
+Standard Laravel timestamps
+
+B. RESIDENTS Table
+Extended profile details specific to Resident accounts.
+Column Name
+Data Type
+Keys
+Description / Values
+id
+bigint
+PK
+Unique resident profile ID
+user_id
+bigint
+FK
+References USERS.id (1:1)
+city
+string
+-
+Resident city
+building_number
+string
+-
+Building identification
+floor_number
+integer
+-
+Floor number
+unit_number
+string
+-
+Apartment / Unit number
+occupancy_type
+enum
+-
+'owner', 'tenant'
+emergency_phone
+string
+-
+Secondary emergency contact
+created_at / updated_at
+timestamp
+-
+Standard Laravel timestamps
+
+C. TECHNICIANS Table
+Extended profile details for Maintenance Technicians.
+Column Name
+Data Type
+Keys
+Description / Values
+id
+bigint
+PK
+Unique technician profile ID
+user_id
+bigint
+FK
+References USERS.id (1:1)
+specialty
+string
+-
+Trade specialty (e.g. Plumbing, Electrical)
+experience_years
+integer
+-
+Years of professional experience
+national_id
+string
+UK
+National Identification Number
+is_available
+boolean
+-
+Real-time availability flag
+status
+enum
+-
+Status: 'available', 'busy', 'off_duty'
+bank_name
+string
+-
+Bank for payouts
+iban
+string
+-
+Bank IBAN
+wallet_number
+string
+-
+Digital wallet identifier
+city
+string
+-
+Operational coverage city
+rating
+decimal(3,2)
+-
+Calculated rating average (e.g., 4.85)
+completed_tickets_count
+integer
+-
+Lifetime completed work counter
+created_at / updated_at
+timestamp
+-
+Standard Laravel timestamps
+
+D. ADMINS Table
+Extended administrative metadata.
+Column Name
+Data Type
+Keys
+Description / Values
+id
+bigint
+PK
+Unique admin profile ID
+user_id
+bigint
+FK
+References USERS.id (1:1)
+department
+string
+-
+Administrative department
+level
+enum
+-
+Management tier: 'super_admin', 'manager', 'supervisor'
+is_super_admin
+boolean
+-
+Super admin flag
+employee_id
+string
+UK
+Internal organization ID
+created_at / updated_at
+timestamp
+-
+Standard Laravel timestamps
+
+E. FAULT_TYPES Table
+Pre-configured categories for maintenance issues.
+Column Name
+Data Type
+Keys
+Description / Values
+id
+bigint
+PK
+Unique category identifier
+name
+string
+-
+Category title (e.g., Plumbing, AC Maintenance)
+description
+text
+-
+Detailed description of fault category
+estimated_time_minutes
+integer
+-
+SLA expected fix duration in minutes
+is_active
+boolean
+-
+Category availability status
+created_at / updated_at
+timestamp
+-
+Standard Laravel timestamps
+
+F. TICKETS Table
+Core lifecycle engine for service and maintenance requests.
+Column Name
+Data Type
+Keys
+Description / Values
+id
+bigint
+PK
+Unique ticket identifier
+ticket_number
+string
+UK
+Reference code (e.g., FIX-2026-0001)
+resident_id
+bigint
+FK
+References RESIDENTS.id
+technician_id
+bigint
+FK
+References TECHNICIANS.id (Nullable)
+fault_type_id
+bigint
+FK
+References FAULT_TYPES.id
+description
+text
+-
+Problem details submitted by resident
+before_image
+string
+-
+Pre-fix photo URL/path
+after_image
+string
+-
+Completed job photo URL/path
+priority
+enum
+-
+Priority level: 'low', 'medium', 'high', 'urgent'
+status
+enum
+-
+Status: 'pending', 'assigned', 'in_progress', 'completed', 'cancelled'
+created_via
+enum
+-
+Entry channel: 'app', 'whatsapp'
+assigned_at
+timestamp
+-
+Dispatch time to technician
+started_at
+timestamp
+-
+Work commencement time
+completed_at
+timestamp
+-
+Work completion time
+created_at / updated_at
+timestamp
+-
+Standard Laravel timestamps
+
+G. PAYMENTS Table
+Financial ledger tracking for completed service tickets.
+Column Name
+Data Type
+Keys
+Description / Values
+id
+bigint
+PK
+Unique payment record ID
+ticket_id
+bigint
+FK
+References TICKETS.id (1:1)
+resident_id
+bigint
+FK
+References RESIDENTS.id
+amount
+decimal(10,2)
+-
+Payment charge amount
+payment_method
+string
+-
+Payment gateway / method (e.g., 'cash', 'card', 'wallet')
+status
+enum
+-
+Transaction status: 'pending', 'paid', 'failed', 'refunded'
+transaction_id
+string
+-
+External payment gateway transaction reference
+paid_at
+timestamp
+-
+Payment settlement timestamp
+created_at / updated_at
+timestamp
+-
+Standard Laravel timestamps
+
+H. RATINGS Table
+Feedback & performance metrics submitted by residents.
+Column Name
+Data Type
+Keys
+Description / Values
+id
+bigint
+PK
+Unique rating ID
+ticket_id
+bigint
+FK
+References TICKETS.id (1:1 / Unique)
+resident_id
+bigint
+FK
+References RESIDENTS.id
+technician_id
+bigint
+FK
+References TECHNICIANS.id
+rating
+integer
+-
+Score rating (1 to 5)
+comment
+text
+-
+Resident written feedback
+created_at / updated_at
+timestamp
+-
+Standard Laravel timestamps
+
+3. Database Entity Relationships
+1. USERS <-> RESIDENTS: One-to-One (1:1) - Each resident user profile extends a single users account.
+2. USERS <-> TECHNICIANS: One-to-One (1:1) - Each technician user profile extends a single users account.
+3. USERS <-> ADMINS: One-to-One (1:1) - Each admin profile extends a single users account.
+4. RESIDENTS <-> TICKETS: One-to-Many (1:N) - A resident can create multiple service tickets.
+5. TECHNICIANS <-> TICKETS: One-to-Many (1:N) - A technician can be assigned to service multiple tickets.
+6. FAULT_TYPES <-> TICKETS: One-to-Many (1:N) - A single fault category applies to multiple tickets.
+7. TICKETS <-> PAYMENTS: One-to-One (1:1) - A ticket generates exactly one billing payment record.
+8. TICKETS <-> RATINGS: One-to-One (1:1) - A ticket receives exactly one review rating upon completion.
+4. Official Mermaid Diagram Source Code
+The text code below can be copied and pasted directly into Draw.io or any Mermaid renderer to generate the visual ERD diagram:
+erDiagram     USERS ||--o| RESIDENTS : "extends_as"     USERS ||--o| TECHNICIANS : "extends_as"     USERS ||--o| ADMINS : "extends_as"      RESIDENTS ||--o{ TICKETS : "creates"     TECHNICIANS ||--o{ TICKETS : "assigned_to"     FAULT_TYPES ||--o{ TICKETS : "categorizes"      TICKETS ||--o| PAYMENTS : "generates"     TICKETS ||--o| RATINGS : "receives"     RESIDENTS ||--o{ PAYMENTS : "pays"     RESIDENTS ||--o{ RATINGS : "reviews"     TECHNICIANS ||--o{ RATINGS : "evaluated_by"
+5. Visual Entity Relationship Diagram
+The diagram below represents the visual schema of the FIXIFY database structure, including table entities and relational foreign keys:
+
+
+
+Figure 1: Visual Diagram of FIXIFY Database Structure (Generated Extended MVP Architecture).

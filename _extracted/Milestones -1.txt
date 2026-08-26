@@ -1,0 +1,333 @@
+Milestones
+Title 2
+
+Project Name
+FIXIFY
+Prepared By
+Yasmeen Elged, Mayar Abu Alaish, Nour Matar, Dareen Altelbani, Nour Altaban, Ahmad Abu Sabha, Fares Ghaben.
+Supervisor
+Eng. Hamza Abu Jarad
+Organization / University
+Taqat Academy
+Date
+[Day / Month / Year]
+Version
+Version 2.0
+
+Version 2.0 | 2026
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Platform Description
+
+FIXIFY is a comprehensive digital platform (Mobile & Web Application) designed to help residential compound management companies in the Gulf market automate their daily maintenance operations. The system connects the three primary parties (Residents, Maintenance Managers, and Technicians) through a centralized dedicated server, ensuring seamless data exchange. FIXIFY provides an efficient and user-friendly solution for the problem of lost paper and phone requests through features such as opening maintenance tickets, assigning technicians, documenting completion with photos, and an interactive WhatsApp bot, ultimately raising service quality and resident satisfaction.
+The project will be delivered through 7 Sprints over a total duration of 9 weeks, starting from 9/8/2026 and ending on 3/10/2026.
+	•	Note on Development Methodology: This project follows the Agile development methodology. Testing (Unit Testing, Integration Testing, and User Acceptance Testing) is performed within each sprint, not as a separate phase at the end. This ensures early detection of issues and faster delivery.
+Milestone ID
+Milestone
+Expected Outcome
+Target Date
+Related Sprints
+M0
+SRS Finalization
+The final System Requirements Document (SRS) is ready and approved.
+11/8/2026
+-
+M1
+User Authentication
+Users can securely register and log in to the system.
+15/8/2026
+Sprint 1
+M2
+Role Management
+Role-based access control restricts user functions.
+22/8/2026
+Sprint 2
+M3
+Ticket Creation
+Residents can create maintenance tickets.
+2/9/2026
+Sprint 3
+M4
+Duplicate Prevention & Admin Dashboard
+Admins view all tickets and prevent duplicates.
+13/9/2026
+Sprint 4
+M5
+Assignment
+Admins assign technicians to tickets.
+24/9/2026
+Sprint 5
+M6
+Technician Tasks
+Technicians view only their assigned tasks.
+1/10/2026
+Sprint 6
+M7
+Completion, WhatsApp Bot & Notifications
+Technicians complete tasks with photos; WhatsApp bot handles ticket creation and status inquiry; Real-time notifications work.
+3/10/2026
+Sprint 7
+
+Sprint 1 – User Authentication 
+Sprint Goal: Implement secure authentication and registration for Residents, Technicians, and Admin
+Date: 9/8/2026 – 15/8/2026
+US-01 – User Registration & Authentication
+Sprint: Sprint 1
+Related Functional Requirement: FR-01
+User Story: 
+As a new user,
+I want to register an account and log in to the system,
+so that I can access the platform based on my role.
+Acceptance Criteria
+	•	The system shall allow new users to register with email/phone and password.
+	•	 The system shall authenticate users with valid credentials.
+	•	The system shall lock accounts after 5 failed attempts.
+	•	The system shall provide a password reset feature.
+	•	Users shall be redirected to their role-specific dashboard upon login.
+
+
+Scenarios
+	•	[Main Scenario]: User registers with valid data → Account created → Verification sent → User confirms → Login successful.
+	•	[Alternative Scenario]: User forgets password → Requests reset → Receives link → Sets new password.
+	•	[Exception Scenario]: Account locked after 5 failed attempts.
+	•	[Exception Scenario]: Invalid credentials → System displays error message.
+Sprint 2 – Role Management
+Sprint Goal: Implement role-based access control for Residents, Technicians, and Admins.
+Date: 16/8/2026 – 22/8/2026
+US-02 – Role-Based Access Control
+Sprint: Sprint 2
+Related Functional Requirement: FR-02
+User Story: 
+As a system administrator,
+I want to assign roles to users (Resident, Technician, Admin),
+so that each user can only access authorized functions.
+Acceptance Criteria
+	•	The system shall support three roles: Resident, Technician, Admin.
+	•	The system shall restrict access based on roles.
+	•	Technicians can only view their assigned tasks.
+	•	Admins can view all tickets, assign technicians, and manage users.
+Scenarios
+	•	[Main Scenario – Role Assignment]: User registers → Selects role → System assigns role → User sees role-specific dashboard.
+	•	 [Exception Scenario – Unauthorized Access]: Resident tries to access admin functions → System denies access.
+
+Sprint 3 – Ticket Creation
+Sprint Goal: Enable residents to create maintenance tickets.
+Date: 23/8/2026 – 2/9/2026
+
+US– 03 – Create Maintenance Ticket (Resident)
+
+Sprint: Sprint 3
+Related Functional Requirement: FR-02
+
+User Story: 
+As a resident,
+I want to open a maintenance ticket with fault type, description, and optional photo,
+so that I can report issues easily and receive a tracking number.
+
+Acceptance Criteria
+	•	The system shall allow authenticated residents to create a new ticket.
+	•	The system shall require fault type and description.
+	•	The system shall allow optional photo uploads.
+	•	The system shall save the ticket with status "New" and generate a reference number.
+	•	The system shall display the ticket to the Admin immediately.
+
+Scenarios
+	•	[Main Scenario – Successful Ticket Creation]: Resident fills form → Submits → System creates ticket → Displays reference number.
+	•	[Exception Scenario – Missing Fault Type]: Resident submits without fault type → System displays "Please select a fault type".
+	•	[Main Scenario – With Photo]: Resident uploads photo → System accepts and stores it.
+
+Sprint 4–  Duplicate Prevention & Admin Dashboard
+
+Sprint Goal: Prevent duplicate tickets and allow admins to view all new tickets.
+Date: 3/9/2026 – 13/9/2026
+
+US-04 – Duplicate Ticket Prevention
+Sprint: Sprint 4
+Related Functional Requirement: FR-03
+User Story:
+As a resident,
+I want to be prevented from creating duplicate tickets for the same active fault,
+so that the system stays organized.
+
+Acceptance Criteria
+	•	The system shall check for existing tickets with status "New" or "In Progress" for the same fault type and resident.
+	•	The system shall prevent creation if a duplicate exists.
+	•	The system shall display a prevention message.
+Scenarios
+	•	[Main Scenario – Duplicate Detected]: Resident has active AC ticket → Tries to create another AC ticket → System prevents and displays "An active request already exists for this fault".
+	•	[Main Scenario – Different Fault Type]: Resident has active AC ticket → Creates Electricity ticket → System allows creation.
+
+US-05 – Admin Dashboard (View All Tickets)
+Sprint: Sprint 4
+Related Functional Requirement: FR-04
+User Story:
+As a Maintenance Admin,
+I want to view all tickets with status "New",
+so that I can monitor incoming requests.
+Acceptance Criteria
+	•	The system shall display a list of all tickets with status "New".
+	•	The list shall show ticket ID, resident name, fault type, and timestamp.
+	•	The system shall allow filtering and searching.
+	•	The list shall update when new tickets are created.
+Scenarios
+	•	[Main Scenario – View New Tickets]: Admin logs in → Sees all tickets with status "New" sorted by date.
+	•	[Main Scenario – Filter]: Admin filters by fault type "AC" → System displays only AC tickets.
+
+Sprint 5 – Assignment
+
+Sprint Goal: Enable admins to assign technicians to tickets.
+Date: 14/9/2026 – 24/9/2026
+US-06 – Assign Technician to Ticket (Admin)
+Sprint: Sprint 5
+Related Functional Requirement: FR-05
+User Story:
+As a Maintenance Admin,
+I want to assign an available technician to a ticket,
+so that work is distributed fairly.
+Acceptance Criteria
+	•	 The system shall allow the Admin to select a technician from an available list.
+	•	The system shall only display technicians with fewer than 3 active tickets.
+	•	The system shall update ticket status to "In Progress" upon assignment.
+	•	The system shall link the technician ID to the ticket.
+	•	The system shall send a push notification to the assigned technician.
+
+Scenarios
+	•	[Main Scenario – Successful Assignment]: Admin selects available technician → Assigns → Status changes to "In Progress" → Technician receives notification.
+	•	[Exception Scenario – Technician Unavailable]: Admin selects technician with 3 active tasks → System displays "Technician is not available".
+
+Sprint 6 – Technician Tasks
+
+Sprint Goal: Allow technicians to view only their assigned tasks.
+Date: 25/9/2026 – 1/10/2026
+US-07 – Technician View Assigned Tasks
+Sprint: Sprint 6
+Related Functional Requirement: FR-06
+
+User Story:
+As a Technician,
+I want to view only the tasks assigned to me,
+so that I can focus on my work.
+
+Acceptance Criteria
+	•	The system shall display only tickets assigned to the logged-in technician.
+	•	The list shall show ticket details (ID, resident, fault type).
+	•	The system shall not show tasks assigned to other technicians.
+Scenarios
+	•	[Main Scenario – View My Tasks]: Technician logs in → Opens "My Tasks" → Sees only assigned tasks.
+	•	[Main Scenario – No Tasks]: Technician has no tasks → System displays "No tasks assigned to you".
+
+Sprint 7 – Completion, WhatsApp Bot & Notifications
+Sprint Goal: Enable technicians to complete tasks with mandatory "After" photos, implement WhatsApp bot, and integrate real-time notifications.
+Date: 2/10/2026 –3/10/2026
+US-08 – Complete Task with Photo (Technician)
+Sprint: Sprint 7
+Related Functional Requirement: FR-07
+User Story:
+As a Technician,
+I want to mark a task as "Completed" with a mandatory "After" repair photo,
+so that I can prove the work was done correctly.
+Acceptance Criteria
+	•	The system shall allow the technician to change ticket status to "Completed".
+	•	The system shall require uploading an "After" repair image (mandatory).
+	•	The system shall allow "Before" image (optional).
+	•	The system shall send notifications to Resident and Admin upon completion.
+	•	The system shall prevent completion if the "After" image is missing.
+Scenarios
+	•	[Main Scenario – Successful Completion]: Technician uploads "After" image → Clicks Complete → System validates → Updates status to "Completed" → Sends notifications.
+	•	[Exception Scenario – Missing "After" Image]: Technician clicks Complete without "After" image → System displays "You must upload an 'After' repair photo".
+US-09 – WhatsApp Bot (Ticket Creation & Inquiry)
+Sprint: Sprint 7
+Related Functional Requirement: FR-08
+User Story:
+As a resident,
+I want to send a WhatsApp message to open a ticket or check its status,
+so that I can use the service without downloading the app.
+Acceptance Criteria
+	•	The system shall receive messages from registered numbers via WhatsApp API.
+	•	The system shall respond to "Fault" with interactive buttons for fault type selection.
+	•	The system shall create a ticket and reply with the reference number.
+	•	The system shall respond to "Status [number]" with the current status.
+	•	The system shall reject messages from unregistered numbers.
+	•	The system shall prevent duplicate tickets via WhatsApp (same logic as FR-03).
+Scenarios
+	•	[Main Scenario – Create Ticket]: Resident sends "Fault" → Bot requests fault type → Resident selects → Bot creates ticket → Replies with reference number.
+	•	[Main Scenario – Inquire Status]: Resident sends "Status 105" → Bot replies with current status.
+	•	[Exception Scenario – Unregistered Number]: Unregistered number sends message → Bot replies "Number not registered, please contact management".
+
+US-10 – Real-Time Notifications
+Sprint: Sprint 7
+Related Functional Requirement: FR-05, FR-07
+User Story:
+As a system user,
+I want to receive real-time notifications about my tickets,
+so that I stay informed without constantly checking the app.
+Acceptance Criteria
+	•	The system shall send push notifications to residents when a ticket is assigned.
+	•	The system shall send push notifications to residents when a ticket is completed.
+	•	The system shall send push notifications to technicians when they are assigned a new task.
+	•	The system shall send push notifications to admins when a new ticket is created.
+	•	Notifications shall be delivered within 10 seconds of the triggering event.
+Scenarios
+	•	[Main Scenario – Resident Notification on Assignment]: Admin assigns technician → Resident receives notification: "A technician has been assigned to your ticket".
+	•	[Main Scenario – Resident Notification on Completion]: Technician completes task → Resident receives notification: "Your ticket has been completed".
+	•	[Main Scenario – Technician Notification on Assignment]: Admin assigns technician → Technician receives notification: "You have been assigned a new ticket".
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
